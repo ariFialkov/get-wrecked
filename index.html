@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3aa8ff" />
+  <meta name="description" content="Get Wrecked — swing a wrecking ball through an endless cartoon city. Every wreck is a bet." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>Get Wrecked</title>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="touch-zone"></div>
+  <div id="fx-layer"></div>
+
+  <div id="loading"><div class="logo small"><span>GET</span><span>WRECKED</span></div><div class="bar"><i></i></div></div>
+
+  <div id="hud" class="hidden">
+    <div class="top-left">
+      <div class="chip coin" id="balance-chip"><i class="ico coin"></i><b id="balance">0.00</b><span class="demo">DEMO</span></div>
+      <div class="chip scrap" id="scrap-chip"><i class="ico nut"></i><b id="scrap">0</b></div>
+    </div>
+    <div class="top-right">
+      <button class="btn round" data-act="goals" title="Achievements"><i class="ico trophy"></i><em id="goal-dot"></em></button>
+      <button class="btn round" data-act="shop" title="Shop"><i class="ico cart"></i></button>
+      <button class="btn round" data-act="info" title="Paytable"><i class="ico info"></i></button>
+      <button class="btn round" data-act="sound" title="Sound"><i class="ico sound"></i></button>
+      <button class="btn round play-only" data-act="menu" title="Menu"><i class="ico home"></i></button>
+    </div>
+    <div id="win-pill"><small>WIN</small><b></b><em></em></div>
+    <div id="banner"><b></b><span></span></div>
+    <div id="toasts"></div>
+    <div class="bottom">
+      <div id="target" class="off"><i></i><b></b><span></span></div>
+      <div id="bet">
+        <button class="btn sq" data-act="bet-">−</button>
+        <div class="bet-box"><small>BASE BET</small><b id="bet-val">1.00</b></div>
+        <button class="btn sq" data-act="bet+">+</button>
+      </div>
+    </div>
+    <div id="hint" class="play-only"></div>
+    <div id="stick"><i></i></div>
+    <button id="swing-l" class="swing play-only"><i class="ico ccw"></i></button>
+    <button id="swing-r" class="swing play-only"><i class="ico cw"></i></button>
+  </div>
+
+  <div id="menu" class="hidden">
+    <div class="logo"><span>GET</span><span>WRECKED</span></div>
+    <div class="prompt"><span class="tap-word">CLICK</span> ANYWHERE TO PLACE BET AND PLAY</div>
+  </div>
+
+  <div id="bigwin" class="hidden"><div class="rays"></div><div class="label"></div><div class="amount"><i class="ico coin"></i><b>0.00</b></div><div class="mult"></div></div>
+
+  <div id="panel" class="hidden">
+    <div class="sheet">
+      <header><h2></h2><div class="chip scrap"><i class="ico nut"></i><b id="panel-scrap">0</b></div><button class="btn round close" data-act="close">✕</button></header>
+      <nav></nav>
+      <div class="body"></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
