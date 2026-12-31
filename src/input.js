@@ -39,14 +39,15 @@ export class Input {
     let y = (this.down('KeyW', 'ArrowUp') ? 1 : 0) - (this.down('KeyS', 'ArrowDown') ? 1 : 0);
     let swing = (this.down('KeyQ', 'KeyJ') ? 1 : 0) - (this.down('KeyE', 'KeyL') ? 1 : 0);
     if (x && y) { x *= Math.SQRT1_2; y *= Math.SQRT1_2; }
-    if (this.stick.id !== null) { x = this.stick.x; y = this.stick.y; }
+    this.roadAligned = true; // keyboard keys follow the (diagonal) roads; sticks stay screen-relative
+    if (this.stick.id !== null) { x = this.stick.x; y = this.stick.y; this.roadAligned = false; }
     if (this.touchSwing) swing = this.touchSwing;
     this.padStart = false;
     for (const p of navigator.getGamepads?.() || []) {
       if (!p || !p.connected) continue;
       const dz = (v) => (Math.abs(v) < 0.18 ? 0 : v);
       const gx = dz(p.axes[0] || 0), gy = -dz(p.axes[1] || 0);
-      if (gx || gy) { x = gx; y = gy; }
+      if (gx || gy) { x = gx; y = gy; this.roadAligned = false; }
       const rs = dz(p.axes[2] || 0), b = p.buttons;
       const s = -rs + ((b[4]?.pressed ? 1 : 0) - (b[5]?.pressed ? 1 : 0)) + ((b[6]?.value || 0) - (b[7]?.value || 0));
       if (Math.abs(s) > 0.05) swing = Math.max(-1, Math.min(1, s));

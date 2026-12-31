@@ -137,7 +137,7 @@ export class UI {
         This build uses <b>demo credits only</b> — no real money can be deposited, won or withdrawn.</p>` +
         Object.values(TIERS).map((t) => `<div class="tier" style="--c:${t.color}"><h3>${t.label}<small>${what[t.key]}</small></h3><span class="note">Wins ${(hitRate(t) * 100).toFixed(1)}% of the time · top prize ${maxMult(t)}× · RTP ${pct}%</span>
           <div class="rows">${t.table.map(([m, pr]) => `<span><b>${m}×</b>${pr >= 0.01 ? (pr * 100).toFixed(1) + '%' : '1 in ' + Math.round(1 / pr).toLocaleString()}</span>`).join('')}</div></div>`).join('') +
-        `<p class="note">Controls — move: WASD / arrows / left stick / drag on touch. Swing the ball: Q &amp; E (or J &amp; L), the on-screen ⟲ ⟳ buttons, or right stick / bumpers on a controller. Swing faster to hit harder: buildings need a real wallop.</p>`;
+        `<p class="note">Controls — move: WASD / arrows follow the roads (W is up-right), or use the left stick / drag on touch. Swing the ball: Q &amp; E (or J &amp; L), the on-screen ⟲ ⟳ buttons, or right stick / bumpers on a controller. Swing faster to hit harder: buildings need a real wallop.</p>`;
     }
   }
 

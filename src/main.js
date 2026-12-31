@@ -203,6 +203,7 @@ class Game {
     const inp = this._inp || (this._inp = { x: 0, z: 0, swing: 0 });
     if (this.state === 'menu') this.autopilot(inp);
     else if (this.cine) { inp.x = inp.z = inp.swing = 0; }
+    else if (input.roadAligned) { inp.x = input.x; inp.z = -input.y; inp.swing = input.swing; } // W = up-right road, D = down-right road
     else { inp.x = (input.x - input.y) * Math.SQRT1_2; inp.z = (-input.x - input.y) * Math.SQRT1_2; inp.swing = input.swing; }
 
     // physics (variable step, sub-stepped on slow frames)

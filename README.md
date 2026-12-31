@@ -22,7 +22,7 @@ npm test         # verify every paytable returns exactly the target RTP
 
 | | Move | Swing the ball |
 |---|---|---|
-| Keyboard | `WASD` / arrows (screen‑relative) | hold `Q` / `E` (or `J` / `L`) |
+| Keyboard | `WASD` / arrows, aligned to the roads (`W` = up‑right, `D` = down‑right) | hold `Q` / `E` (or `J` / `L`) |
 | Touch | drag anywhere (floating joystick) | hold the ⟲ / ⟳ buttons |
 | Controller | left stick | right stick, bumpers or triggers |
 
